@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.deploy/
+.env
+.env.*
+!.env.example
+*.qoder.site
+.npmrc-local
+.DS_Store

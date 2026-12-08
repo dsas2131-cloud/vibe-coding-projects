@@ -1,0 +1,25 @@
+.modal:focus{outline:none}
+
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}
+.detail-meta .tag{display:inline-flex;align-items:center;gap:6px}
+
+.stepper input{width:64px;height:43px;border:0;background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.parameter-range{display:block;min-width:86px;text-align:right;color:var(--muted);font-size:.72rem}
+
+.storage-warning{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 20px;padding:14px 16px;border:1px solid #efd39a;border-radius:14px;background:#fff8e8;color:#6a4a16}
+.storage-warning strong{display:block;margin-bottom:5px;font-size:.9rem}
+.storage-warning ul{margin:0;padding-left:1.1rem;font-size:.8rem;line-height:1.75}
+.storage-warning small{color:#8b6b35}
+.storage-warning .icon-button{flex:none;color:#8a6524}
+
+.baduan-complete.is-confirmed{background:#e4f0e6;border-color:#bad6c4;color:#355d49}
+.baduan-complete.is-confirmed:disabled{opacity:1}
+
+.training-modal .manual-game{border-radius:14px}
+
+@media (max-width:720px){
+  .storage-warning{padding:12px 14px}
+  .parameter-range{min-width:0;text-align:left}
+}

@@ -1,0 +1,51 @@
+.manual-game:has(.game-baduan){height:650px;background:#f7f7ef}
+.game-world.game-baduan{background:#f7f7ef;color:#304a40;pointer-events:auto}
+.game-baduan>.game-canvas{display:none}
+.game-world.game-baduan .game-sound-toggle{background:#edf0e5;border-color:#d9dfcd;color:#52664f;backdrop-filter:none;min-height:34px;padding:7px 10px}
+.game-world.game-baduan .game-hud{background:#edf0e5;border-color:#d9dfcd;box-shadow:none;backdrop-filter:none;color:#52664f;gap:7px}
+.game-world.game-baduan .game-hud strong{color:#52664f;font-size:19px}
+.game-baduan .game-hud-decoration{display:none}
+.baduan-guide{position:absolute;inset:55px 22px 16px;display:flex;flex-direction:column;gap:15px;color:#304a40}
+.baduan-heading{text-align:center}
+.baduan-heading>span{font-size:11px;letter-spacing:.15em;color:#7d8b73}
+.baduan-heading h3{display:flex;align-items:center;justify-content:center;gap:10px;margin:7px 0 0!important;font-size:23px!important;font-family:'Noto Serif SC','SimSun',serif;letter-spacing:.04em;line-height:1.5}
+.baduan-heading h3 small{font-family:'Microsoft YaHei',sans-serif;font-size:11px;letter-spacing:0;color:#66795a;border:1px solid #d4ddc8;border-radius:5px;padding:4px 7px;white-space:nowrap}
+.baduan-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.baduan-stages button{display:flex;position:relative;align-items:center;justify-content:center;gap:7px;min-height:43px;overflow:hidden;border:1px solid #dee3d4;border-radius:8px;background:#efefe5;font-size:13px;color:#6b7860}
+.baduan-stages button>span{font-size:10px;border:1px solid #c7cfbb;border-radius:50%;width:17px;height:17px;display:grid;place-items:center}
+.baduan-stages button small{font-size:10px;opacity:.7}
+.baduan-stages button[aria-pressed=true]{background:#e4eada;border-color:#9ead87;color:#36513c;font-weight:600}
+.baduan-stages button i{position:absolute;bottom:0;left:0;height:3px;background:#80966b;transition:width .1s linear}
+.baduan-stages button:focus-visible,.baduan-guide button:focus-visible{outline:3px solid #b28b45;outline-offset:2px}
+.baduan-demonstration{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px;align-items:center;flex:1;min-height:0}
+.baduan-figure{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.baduan-figure>svg{width:100%;height:100%;min-height:0;overflow:visible}
+.baduan-view{position:absolute;top:0;font-size:10px;color:#839077;white-space:nowrap}
+.baduan-side{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid #d8ddcc;border-radius:20px;background:#f7f7eff0;padding:7px 12px;min-height:34px;color:#596e51;font-size:11px}
+.baduan-cue{padding:18px 16px;border-left:2px solid #c9d4b7;background:linear-gradient(90deg,#e9eddf88,transparent);border-radius:0 12px 12px 0}
+.baduan-phase-label{display:inline-block;font-size:10px;color:#748262;line-height:1.7}
+.baduan-cue h4{font-size:20px;line-height:1.65;margin:9px 0 14px;font-weight:600;color:#36513c;text-wrap:balance}
+.baduan-cue-rule{height:1px;width:28px;background:#b6c49d;margin-bottom:16px}
+.baduan-cue>strong{font-size:13px;font-weight:600}
+.baduan-cue p{font-size:12px!important;line-height:1.9;margin:8px 0 15px!important;color:#6a7960}
+.baduan-gentle{display:block;font-size:10px;line-height:1.8;color:#947b4e}
+.baduan-footer{display:block;flex-shrink:0;margin:0;padding:0;border:0;text-align:center}
+.baduan-footer>p{font-size:11px!important;line-height:1.6;color:#849076;margin:0 0 10px!important}
+.baduan-actions{display:grid;grid-template-columns:1fr .85fr .85fr 1.3fr;gap:7px}
+.baduan-actions button{min-height:44px;padding:9px 5px;display:flex;align-items:center;justify-content:center;gap:5px;background:#edf0e5;border:1px solid #d7ddcb;border-radius:9px;color:#556c4b;font-size:12px}
+.baduan-actions button.baduan-complete{background:#4e6949;border-color:#4e6949;color:#fffbed}
+.baduan-actions button:hover:not(:disabled){background:#e0e7d3}.baduan-actions button.baduan-complete:hover:not(:disabled){background:#405c3b}
+@media(max-width:600px){
+  .manual-game:has(.game-baduan){height:680px}
+  .baduan-guide{inset:54px 12px 14px;gap:12px}
+  .baduan-heading h3{font-size:19px!important;gap:7px;letter-spacing:0}
+  .baduan-heading h3 small{font-size:10px;padding:3px 5px}
+  .baduan-stages{gap:5px}.baduan-stages button{gap:4px;font-size:12px;min-height:40px}.baduan-stages button small{display:none}
+  .baduan-demonstration{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+  .baduan-view{font-size:10px}
+  .baduan-cue{padding:9px 12px;background:#ebeee1;border-radius:9px;border-left:2px solid #c9d4b7}
+  .baduan-cue h4{font-size:16px;line-height:1.6;margin:3px 0 5px}.baduan-cue-rule,.baduan-cue>strong{display:none}
+  .baduan-cue p{font-size:11px!important;line-height:1.75;margin:4px 0 5px!important}.baduan-gentle{font-size:10px}
+  .baduan-actions{gap:5px}.baduan-actions button{font-size:11px;gap:3px}.baduan-actions button svg{width:13px}
+}
+@media(prefers-reduced-motion:reduce){.baduan-stages button i{transition:none}}

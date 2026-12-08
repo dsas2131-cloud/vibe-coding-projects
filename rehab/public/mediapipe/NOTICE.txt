@@ -1,0 +1,12 @@
+MediaPipe Tasks Vision runtime and WASM
+Version: @mediapipe/tasks-vision 0.10.32
+Copyright Google LLC and MediaPipe contributors
+License: Apache-2.0
+Upstream: https://github.com/google-ai-edge/mediapipe
+
+Pose Landmarker Lite and Hand Landmarker models downloaded from:
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+
+Generated vision-worker.js bundles the installed Tasks Vision runtime with the
+application worker. WASM files are copied without modifications during prepare.

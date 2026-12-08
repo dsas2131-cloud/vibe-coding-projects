@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const C=require('../study/core.js');const results=[];
+function test(name,fn){try{fn();results.push({name,status:'PASS'});}catch(e){results.push({name,status:'FAIL',error:e.message});process.exitCode=1;}}
+const day='2026-12-07';
+function memory(failAt){const items=new Map();let writes=0;return {items,getItem:k=>items.get(k)||null,setItem(k,v){writes++;if(writes===failAt)throw Error('quota');items.set(k,v);}};}
+test('豆包B1 同日同优先级重复计算稳定',()=>{const data=C.sample(day);data.tasks=data.tasks.slice(0,3).map((t,i)=>({...t,title:'任务'+i,due:day,priority:'medium',minutes:[30,45,60][i],done:false}));assert.deepEqual(C.plan(data.tasks,60,day),C.plan(JSON.parse(JSON.stringify(data.tasks)),60,day));});
+test('豆包B2 90分钟任务按60分钟容量保留30分钟',()=>{const t={...C.sample(day).tasks[0],due:day,minutes:90};const r=C.plan([t],60,day);assert.equal(r.days[0].used,60);assert.equal(r.unscheduled[0].minutes,30);});
+test('豆包B3 同卡再次自评更新原记录不新增卡片',()=>{const c=C.sample(day).cards[0];const a=C.review(c,'again',day),b=C.review(a,'easy',day);assert.equal(b.id,c.id);assert.equal(b.next,'2026-12-14');});
+test('豆包B4 导入前快照与新数据均保留标记和字段',()=>{const old=C.sample(day),next=C.sample(day),storage=memory();old.tasks[0].done=true;const restored=C.commitImport(storage,'test',old,true,{...next,demo:false});const snapshot=JSON.parse(storage.getItem('test-before-import'));assert.deepEqual(C.validate(snapshot),old);assert.equal(snapshot.demo,true);assert.equal(typeof snapshot.snapshotAt,'string');assert.deepEqual(restored.state,next);assert.equal(JSON.parse(storage.getItem('test')).demo,false);});
+test('豆包B5 非法预计时长指出字段且不写入存储',()=>{const old=C.sample(day),bad=C.sample(day),storage=memory();bad.tasks[0].minutes='45min';assert.throws(()=>C.commitImport(storage,'test',old,false,bad),/tasks\[0\].minutes/);assert.equal(storage.items.size,0);});
+test('快照写入失败时不覆盖当前数据',()=>{const old=C.sample(day),storage=memory(1);storage.items.set('test',JSON.stringify(old));assert.throws(()=>C.commitImport(storage,'test',old,true,C.sample(day)),/导入已停止/);assert.deepEqual(JSON.parse(storage.getItem('test')),old);});
+test('新数据写入失败保留旧数据和已保存快照',()=>{const old=C.sample(day),storage=memory(2);storage.items.set('test',JSON.stringify(old));assert.throws(()=>C.commitImport(storage,'test',old,true,C.sample(day)),/导入已停止/);assert.deepEqual(JSON.parse(storage.getItem('test')),old);assert.deepEqual(C.validate(JSON.parse(storage.getItem('test-before-import'))),old);});
+test('未来版本被拒绝且不覆盖快照',()=>{const old=C.sample(day),storage=memory();assert.throws(()=>C.commitImport(storage,'test',old,true,{...old,version:2}));assert.equal(storage.items.size,0);});
+console.log(JSON.stringify({suite:'豆包静态评审建议验证',executedAt:new Date().toISOString(),note:'测试由Codex执行，豆包未实际运行项目；B3按现有卡片状态更新语义验证，不声称新增复习历史账本。',results},null,2));

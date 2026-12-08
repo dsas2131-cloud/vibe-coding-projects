@@ -1,0 +1,42 @@
+.game-world{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:inherit;color:#fbf3e4;isolation:isolate}
+.game-canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.game-sprite{filter:drop-shadow(0 3px 3px #261e1b30)}
+.game-world .game-hud{position:absolute;right:24px;top:92px;display:flex;align-items:center;gap:12px;padding:10px 17px;background:linear-gradient(130deg,#fff5dbed,#eddbb6e6);border:1px solid #e3c992;border-radius:14px;color:#5b4932;box-shadow:0 6px 24px #172b2320;backdrop-filter:blur(12px);font-size:13px}
+.game-hud strong{font-family:Georgia,serif;font-size:30px;font-weight:500;line-height:1.1;color:#946c37}.game-hud-decoration{color:#ad8248;font-size:20px}
+.game-sound-toggle{position:absolute;right:24px;top:157px;z-index:5;pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:7px;min-width:100px;min-height:44px;padding:9px 13px;border:1px solid #f4e2b85c;border-radius:12px;background:#233e35de;color:#fff2d5;font-size:12px;backdrop-filter:blur(12px)}
+.game-sound-toggle:hover{background:#345b4de8}.game-sound-toggle:focus-visible{outline:3px solid #ffe2a1;outline-offset:3px}
+.manual-game .game-sound-toggle{top:139px;right:16px}
+@media(max-width:760px){.game-sound-toggle{right:12px;top:133px;min-width:94px}.manual-game .game-sound-toggle{right:12px}}
+.game-caption{position:absolute;top:24px;left:50%;transform:translateX(-50%);max-width:min(44%,650px);padding:10px 20px;border-radius:30px;background:#233e35b8;backdrop-filter:blur(14px);border:1px solid #f7e5b72b;color:#fff2d5;font-size:14px;line-height:1.7;text-align:center;text-wrap:balance;transition:background .25s}
+.game-caption.has-event{background:#6d5434e6;color:#ffecb5;border-color:#e6c67c66}
+.game-phase{position:absolute;left:18px;bottom:18px;max-width:calc(100% - 36px);padding:7px 12px;border-radius:10px;background:#203b32d9;color:#fff2d5;font-size:13px;line-height:1.5;pointer-events:none}
+.guide-controls{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:10px 12px;border-radius:12px;background:#203b32ed;text-align:center;pointer-events:auto;font-size:12px}
+.guide-controls>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}.guide-controls button{min-height:40px;padding:7px 10px;border:1px solid #eddfbc80;border-radius:8px;background:#365b4e;color:#fff2d5;font-size:12px}.guide-controls button:disabled{opacity:.4}.guide-controls button:focus-visible{outline:3px solid #ffe2a1;outline-offset:2px}
+.game-world.game-baduan .game-hud{top:12px;right:12px;padding:7px 10px;font-size:11px}.game-world.game-baduan .game-hud strong{font-size:23px}.game-world.game-baduan .game-sound-toggle{top:12px;left:12px;right:auto;min-width:auto}
+.camera-expanded .game-phase{bottom:150px;left:24px;max-width:calc(100% - 48px)}
+.camera-expanded .guide-controls{bottom:150px}
+@media(max-width:760px){.camera-expanded .game-phase{left:12px;bottom:260px;font-size:12px;max-width:calc(100% - 24px)}.camera-expanded .guide-controls{bottom:260px}.game-caption{pointer-events:none}.game-phase{font-size:12px}}
+.game-card-target{pointer-events:auto;cursor:pointer;outline:none}.game-card-target:focus-visible>rect:first-child{stroke:#fff2a0;stroke-width:5}
+.sprite-glow{filter:drop-shadow(0 0 12px #dfff64a0)}.sprite-float{animation:game-float 3s ease-in-out infinite}
+.firefly-flying .firefly-wing{transform-box:fill-box;transform-origin:50% 50%;animation:firefly-wingbeat .16s ease-in-out infinite alternate}
+.firefly-flying .firefly-wing-right{animation-delay:-.08s}
+.game-firefly .firefly-light{animation:firefly-glimmer 2.6s ease-in-out infinite alternate}
+@keyframes firefly-wingbeat{from{scale:1 .45}to{scale:1 1}}
+@keyframes firefly-glimmer{from{opacity:.45}to{opacity:1}}
+.is-paused *{animation-play-state:paused!important}
+@keyframes game-float{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.game-cover{max-width:none!important;width:100%;height:100%;filter:drop-shadow(0 6px 7px #4b392615)}
+.motion-camera.has-game{min-height:300px;aspect-ratio:4/3}.has-game>.motion-skeleton{z-index:3;opacity:.35}.has-game>.camera-expand-button{z-index:9}
+.has-game:not(.show-skeleton)>.motion-skeleton{visibility:hidden}.has-game:not(.scene-camera)>video{filter:saturate(.9) brightness(.95)}
+.scene-camera>video{position:absolute!important;inset:auto 16px 82px auto!important;width:25%!important;height:24%!important;object-fit:contain!important;background:#162823;border:2px solid #f2dfb4a6;border-radius:12px;z-index:4}
+.scene-camera>.motion-skeleton{display:none}.scene-camera>.camera-video-status.has-problem{z-index:8}
+.camera-expanded .has-game.scene-camera>video{inset:auto 24px 150px auto!important;width:min(25%,320px)!important;height:min(25%,210px)!important;max-height:none}
+.camera-expanded .motion-view:has(.has-game) .motion-feedback{width:min(320px,calc(100% - 48px));max-height:150px;background:#183b34db;border-color:#e8d29f35;font-size:12px}
+.game-world:not(.is-running) .game-hud{opacity:.65}
+.manual-game{position:relative;width:100%;height:440px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#b6bd9b,#4c7869 70%,#294f4b);border-radius:16px;border:1px solid #e5d1a7}
+.camera-expanded>.manual-game{display:block;position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+.manual-game .game-caption{top:20px;max-width:80%}.manual-game .game-hud{top:74px;right:16px}
+.game-mode-note{padding:10px 14px;border-radius:10px;background:#f6efdf;color:#6a573b;font-size:.82rem}
+@media(max-width:760px){.game-world .game-hud{right:12px;top:76px;gap:7px;padding:9px 12px;font-size:11px}.game-hud strong{font-size:23px}.game-caption{top:auto;bottom:260px;max-width:calc(100% - 48px);width:max-content;padding:8px 13px;font-size:12px}.camera-expanded .has-game.scene-camera>video{right:12px!important;bottom:270px!important;width:28%!important;height:16%!important}.camera-expanded .motion-view:has(.has-game) .motion-feedback{bottom:150px;max-height:95px;padding:9px 12px;max-width:68%}.camera-expanded .motion-view:has(.has-game) .motion-feedback p{font-size:11px}.camera-expanded .motion-view:has(.has-game) .motion-meter{display:none}.manual-game{height:400px}.manual-game .game-caption{bottom:auto;top:14px;font-size:12px}}
+@media(max-height:540px) and (min-width:600px){.game-caption{top:18px;max-width:47%;font-size:12px}.game-world .game-hud{top:83px}.camera-expanded .motion-view:has(.has-game) .motion-feedback{left:24px;right:auto;bottom:145px;max-width:260px;max-height:82px;padding:9px 12px}.camera-expanded .motion-view:has(.has-game) .motion-feedback p{font-size:11px}.camera-expanded .motion-view:has(.has-game) .motion-meter{display:none}.camera-expanded .has-game.scene-camera>video{bottom:153px!important;height:27%!important}}
+@media(prefers-reduced-motion:reduce){.sprite-float,.game-firefly .firefly-wing,.game-firefly .firefly-light{animation:none}.game-world *{transition:none!important}}
